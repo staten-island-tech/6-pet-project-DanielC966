@@ -29,10 +29,30 @@ juan.play(30)
 """
 
 class Pet:
-    def __init__(self, name, happy):
+    def __init__(self, name, happy, hungry, energy):
         self.name = name
-        self.happy = happy
+        self.__happy = happy
+        self.hungry = hungry
+        self.energy = energy
+    
+    def checkStats(self):
+        print(f"{self.name}'s Stats:")
+        print(f"    Happiness: {self.__happy}/10")
+        print(f"    Hunger: {self.hungry}/10")
+        print(f"    Energy: {self.energy}/10")
 
     def play(self, time):
-        self.happy += time
-    
+        if self.energy < 0:
+            inc = 0.75*time
+            self.__happy += inc
+            self.energy =- 1
+        elif self.energy == 0:
+            return f"{self.name} has no energy to play."
+
+    def feed(self, amount):
+        hungry += amount
+        energy += amount/2
+
+kingly = Pet("kingly", 9, 2, 10)
+kingly.play(3)
+kingly.checkStats()
