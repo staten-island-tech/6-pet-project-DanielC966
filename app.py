@@ -51,12 +51,14 @@ class Pet:
                 self.__happy = 10
         
         elif self.energy == 0 or self.energy < time:
-            return f"{self.name} has no energy to play."
+            print(f"*{self.name} has no energy to play.\n")
 
     def feed(self, amount):
         hungry += amount
         energy += amount/2
 
-kingly = Pet("kingly", 9, 2, 10)
+kingly = Pet("kingly", 9, 2, 0)
 kingly.play(3)
+kingly.checkStats()
+kingly.feed(30)
 kingly.checkStats()
