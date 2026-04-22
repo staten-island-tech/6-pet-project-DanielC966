@@ -42,11 +42,15 @@ class Pet:
         print(f"    Energy: {self.energy}/10")
 
     def play(self, time):
-        if self.energy < 0:
-            inc = 0.75*time
-            self.__happy += inc
-            self.energy =- 1
-        elif self.energy == 0:
+        if self.energy >= 1:
+            self.energy -= 1
+
+            if self.__happy != 10 and self.__happy+time <= 10:
+                self.__happy += time
+            elif self.__happy+time > 10:
+                self.__happy = 10
+        
+        elif self.energy == 0 or self.energy < time:
             return f"{self.name} has no energy to play."
 
     def feed(self, amount):
