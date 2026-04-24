@@ -63,7 +63,8 @@ class Pet:
         if self.energy > 10:
             self.energy = 10
     def fight(self, opponent):
-        if opponent[inventory]
+        if self.inventory["atk"] > opponent.inventory["atk"]:
+            print("idk")
 weapons = [
     {
         "item": "twig",
@@ -89,3 +90,4 @@ kingly.feed(30)
 kingly.checkStats()
 kingly.play(11)
 kingly.checkStats()
+kingly.fight(kingvon)
