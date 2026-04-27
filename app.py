@@ -29,8 +29,9 @@ juan.play(30)
 """
 
 class Pet:
-    def __init__(self, name, happy, hungry, energy, inventory):
+    def __init__(self, name, health, happy, hungry, energy, inventory):
         self.name = name
+        self.health = health
         self.__happy = happy
         self.hungry = hungry
         self.energy = energy
@@ -38,10 +39,11 @@ class Pet:
     
     def checkStats(self):
         print(f"{self.name}'s Stats:")
+        print(f"Health: {self.health}/100")
         print(f"    Happiness: {self.__happy}/10")
         print(f"    Hunger: {self.hungry}/10")
         print(f"    Energy: {self.energy}/10")
-        print(f"    Inventory: {self.inventory}")
+        print(f"    Inventory: {self.inventory["name"]}")
 
     def play(self, time):
         if self.energy >= 1:
@@ -63,16 +65,23 @@ class Pet:
         if self.energy > 10:
             self.energy = 10
     def fight(self, opponent):
-        if self.inventory["atk"] > opponent.inventory["atk"]:
-            print("idk")
+        opponent.health -= self.inventory["atk"]
+        if opponent.health <= 0:
+            opponent.health = 0
+            print(f"{opponent.name} is DEAD.")
+        elif opponent.health > 0:
+            print(f"Attack successful, {opponent.name} lost {self.inventory["atk"]} health.")
+
 weapons = [
     {
-        "item": "twig",
+        "id": 1,
+        "name": "twig",
         "atk": 5
     },
     {
-        "item": "g17 gen 6",
-        "atk": 100
+        "id": 2,
+        "name": "glock",
+        "atk": 75
     }
 ]
     
@@ -81,13 +90,15 @@ weapons = [
 # Every feed() is [hunger + amount fed] & [energy + (1/2)amount fed]
 # Name, Happiness, Hunger, Energy
 
-kingly = Pet("kingly", 9, 2, 0, ["twig"])
-kingvon = Pet("von", 1, 2, 10, ["g17 gen 6"])
+kingly = Pet("kingly", 100, 9, 2, 0, weapons[0])
+kingvon = Pet("von", 90, 1, 2, 10, weapons[1])
+
 kingly.checkStats()
-kingly.play(3)
+kingvon.checkStats()
+
+kingvon.fight(kingly)
+
 kingly.checkStats()
-kingly.feed(30)
-kingly.checkStats()
-kingly.play(11)
-kingly.checkStats()
-kingly.fight(kingvon)
+kingvon.checkStats()
+
+kingvon.fight(kingly)
